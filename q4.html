@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="text" placeholder="Enter Text..."> <br><br>
+    <button id="button">SAVE</button>
+
+    <p id="output"></p>
+
+    <script>
+        let textInput = document.querySelector("#text");
+        let btn = document.querySelector("#button");
+        let output = document.querySelector("#output");
+
+        output.textContent=localStorage.getItem("inputvalue");
+
+        btn.addEventListener("click",()=>{
+            const input = textInput.value;
+            localStorage.setItem("inputvalue",input);
+            output.textContent = input;
+            textInput.value = "";
+        })
+    </script>
+    
+</body>
+</html>
